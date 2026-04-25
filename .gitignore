@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+dashboard/node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Build and generated output
+dist/
+build/
+coverage/
+*.zip
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Runtime state
+logs/
+data/
+*.log
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.cc-switch/
+
+# Local configuration and secrets
+.env
+.env.local
+.env.*.local
+*.local
+*.secret
+.mcp.json
+.claude/
+.cache/
+.archive/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local debug screenshots
+*-fixed*.png
+n8n-*.png
+settings-*.png

@@ -1,0 +1,31 @@
+{
+  "name": "agent-ai",
+  "version": "1.0.0",
+  "description": "Integrated local AI development environment for CLI agents, CC Switch proxying, OpenClaw, n8n, terminals, and file management.",
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "check": "node --check dashboard/server.js && node --check playwright.config.js",
+    "test": "playwright test",
+    "test:dashboard": "playwright test --project=chromium-dashboard",
+    "test:feedback": "playwright test --project=feedback-validation",
+    "test:console": "playwright test --project=console-errors"
+  },
+  "keywords": [
+    "ai",
+    "development-environment",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "n8n",
+    "cc-switch"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

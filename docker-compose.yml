@@ -1,0 +1,78 @@
+services:
+  ai-stack:
+    build:
+      context: .
+      args:
+        # Set this to a new value when you need Docker to bypass cached
+        # npm/pip install layers and fetch newer CLI tool versions.
+        CACHE_BUST: ${CACHE_BUST:-2026-04-24}
+    container_name: ai-stack
+    ports:
+      - "8080:8080"
+      - "18789:18789"
+      - "3001:3001"
+      - "15721:15721"
+      - "7681:7681"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      # CLI tools are wired to the CC Switch compatible local proxy by default.
+      - CC_SWITCH_PROXY_PORT=15721
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-localdev}
+      - OPENCLAW_GATEWAY_MODE=${OPENCLAW_GATEWAY_MODE:-local}
+      - OPENCLAW_NO_ONBOARD=1
+    volumes:
+      - openclaw-data:/home/node/.openclaw
+      - stack-data:/tmp/data
+      - ai-home:/home/node
+      - stack-logs:/app/logs
+    restart: unless-stopped
+
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    user: root
+    ports:
+      - "8082:80"
+    volumes:
+      # Expose the container's useful writable locations through File Browser.
+      - ai-home:/srv/home
+      - stack-data:/srv/data
+      - stack-logs:/srv/logs
+      - openclaw-data:/srv/openclaw
+      - n8n-data:/srv/n8n
+      - .:/srv/project
+      - filebrowser-db:/database
+    command: --noauth --database /database/filebrowser.db --root /srv --address 0.0.0.0 --port 80
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_DEFAULT_LOCALE=zh
+      - N8N_BASIC_AUTH_ACTIVE=false
+      - N8N_USER_MANAGEMENT_DISABLED=true
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - GENERIC_TIMEZONE=Asia/Shanghai
+      - TZ=Asia/Shanghai
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n-data:/home/node/.n8n
+    restart: unless-stopped
+
+volumes:
+  openclaw-data:
+  stack-data:
+  stack-logs:
+  filebrowser-db:
+  ai-home:
+  n8n-data:
